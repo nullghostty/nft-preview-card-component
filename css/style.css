@@ -45,9 +45,9 @@ p {
 }
 
 span {
-    font-size: 1rem;
-    font-weight: 400;
-    line-height: normal;
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: normal;
 }
 
 .nft-card__title {
@@ -59,8 +59,10 @@ span {
   color: var(--white);
 }
 
-.nft-card__image:hover ~ .nft-card__header .nft-card__title,
-.nft-card__image:hover ~ .nft-card__creator .nft-card__creator-name__name,
+.nft-card__image-container:hover ~ .nft-card__header .nft-card__title,
+.nft-card__image-container:hover
+  ~ .nft-card__creator
+  .nft-card__creator-name__name,
 .nft-card__price {
   color: var(--cyan-400);
 }
@@ -77,13 +79,42 @@ span {
   gap: var(--spacing-300);
 }
 
-.nft-card__image {
+.nft-card__image-container {
+  position: relative;
   border-radius: 0.5rem;
+  overflow: hidden;
 }
 
-.nft-card__image:hover {
-    opacity: 0.503;
-    background: var(--cyan-400);
+.nft-card__image-container::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: transparent;
+}
+
+.nft-card__image-container:hover::before {
+  background-color: rgba(0, 255, 248, 0.503);
+}
+
+.nft-card__image {
+  border-radius: 0.5rem;
+  width: 100%;
+  height: auto;
+}
+
+.nft-card__view-icon {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  opacity: 0;
+}
+
+.nft-card__image-container:hover .nft-card__view-icon {
+  opacity: 1;
 }
 
 .nft-card__details {
