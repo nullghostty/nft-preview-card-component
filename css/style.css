@@ -7,6 +7,18 @@
   --blue-800: hsl(215 32% 27%);
   --blue-500: hsl(215 51% 70%);
   --cyan-400: hsl(178 100% 50%);
+
+  --spacing-100: 8px;
+  --spacing-200: 16px;
+  --spacing-300: 24px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
 
 body {
@@ -14,6 +26,32 @@ body {
   color: var(--blue-500);
   font-family: "Outfit", sans-serif;
   font-style: normal;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+}
+
+h1 {
+  font-size: 1.375rem;
+  font-weight: 600;
+  line-height: 125%;
+}
+
+p {
+  font-size: 1.125rem;
+  font-weight: 300;
+  line-height: 145%;
+}
+
+span {
+    font-size: 1rem;
+    font-weight: 400;
+    line-height: normal;
+}
+
+.nft-card__title {
+  margin-bottom: var(--spacing-200);
 }
 
 .nft-card__title,
@@ -21,11 +59,63 @@ body {
   color: var(--white);
 }
 
-.nft-card__title:hover,
+.nft-card__image:hover ~ .nft-card__header .nft-card__title,
+.nft-card__image:hover ~ .nft-card__creator .nft-card__creator-name__name,
 .nft-card__price {
   color: var(--cyan-400);
 }
 
 .nft-card {
-    background: var(--blue-900);
+  box-shadow: 0 25px 50px 0 rgba(0, 0, 0, 0.1);
+  background: var(--blue-900);
+  padding: var(--spacing-300);
+  border-radius: 0.9375rem;
+  width: 21.875rem;
+  height: 37.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-300);
+}
+
+.nft-card__image {
+  border-radius: 0.5rem;
+}
+
+.nft-card__image:hover {
+    opacity: 0.503;
+    background: var(--cyan-400);
+}
+
+.nft-card__details {
+  display: flex;
+  justify-content: space-between;
+}
+
+.nft-card__divider {
+  height: 0.0625rem;
+  background: var(--blue-800);
+}
+
+.nft-card__price,
+.nft-card__time,
+.nft-card__creator {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-100);
+}
+
+.nft-card__price {
+  font-weight: 600;
+}
+
+.nft-card__creator {
+  /* overrides previously defined gap */
+  gap: var(--spacing-200);
+}
+
+.nft-card__avatar {
+  width: 2.0625rem;
+  height: 2.0625rem;
+  border-radius: 2.0625rem;
+  border: 1px solid var(--white);
 }
